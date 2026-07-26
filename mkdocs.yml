@@ -1,0 +1,19 @@
+site_name: Self-Balancing Robot
+
+theme:
+  name: material
+  
+markdown_extensions:
+  - attr_list
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+
+nav:
+  - Home: index.md
+  - Angle Measurement:
+      - Tools: angle-measurement/tools.md
+      - Init: angle-measurement/init.md
+      - Calibration:
+          - Gyro: angle-measurement/calibration/gyro.md
+          - Accelerometer: angle-measurement/calibration/accelerometer.md
