@@ -1,0 +1,1131 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../gyro/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Accelerometer - Self-Balancing Robot</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#accelerometer-calibration" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Self-Balancing Robot" class="md-header__button md-logo" aria-label="Self-Balancing Robot" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Self-Balancing Robot
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Accelerometer
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Self-Balancing Robot" class="md-nav__button md-logo" aria-label="Self-Balancing Robot" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Self-Balancing Robot
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Angle Measurement
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Angle Measurement
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../init/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Init
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calibration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Calibration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gyro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gyro
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accelerometer
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accelerometer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exact-steps-to-run-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exact steps to run it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#full-source-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Full Source Code
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#downloads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Downloads
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exact-steps-to-run-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exact steps to run it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#full-source-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Full Source Code
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#downloads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Downloads
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="accelerometer-calibration">Accelerometer Calibration</h1>
+<h2 id="how-it-works">How it works</h2>
+<p>Unlike the gyro (which only needs a single stationary bias measurement),
+the accelerometer is calibrated using a <strong>6-position method</strong>. Gravity
+(exactly 1 g) is used as a known reference in six different orientations —
+each axis pointing straight up, then straight down — which lets the
+sketch solve for two error sources per axis instead of one:</p>
+<ul>
+<li><strong>Offset (bias):</strong> the raw reading isn't perfectly symmetric around 0.
+  This is the midpoint between the "axis up" (+1 g) and "axis down" (−1 g)
+  readings for that axis:
+  <div class="highlight"><pre><span></span><code><span class="n">offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">reading_up</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">reading_down</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">2.0</span>
+</code></pre></div></li>
+<li><strong>Scale (sensitivity error):</strong> manufacturing tolerance means the sensor's
+  actual LSB-per-g may not exactly match the datasheet value (16384 LSB/g
+  at ±2 g). Scale corrects for this by comparing the <em>ideal</em> ±1 g swing to
+  the <em>actual measured</em> swing:
+  <div class="highlight"><pre><span></span><code><span class="n">scale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mf">2.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ONE_G</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">reading_up</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">reading_down</span><span class="p">)</span>
+</code></pre></div></li>
+</ul>
+<p>Once both are known, any raw reading is corrected with:</p>
+<div class="highlight"><pre><span></span><code><span class="n">corrected_g</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">raw</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">offset</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">scale</span>
+</code></pre></div>
+<p>A simple 1-position calibration (just holding the board flat) can only
+ever solve for the Z-axis offset — it can't touch X, Y, or any scale
+error, since those axes never see a strong, known reference in that pose.
+Six positions give every axis its own full ±1 g reference.</p>
+<h2 id="exact-steps-to-run-it">Exact steps to run it</h2>
+<ol>
+<li>Upload <code>mpu6050_accel_calibration.ino</code> to the Arduino Uno (same wiring
+   as in <a href="../../tools/#mpu6050">Tools</a>).</li>
+<li>Open the Serial Monitor at <strong>115200 baud</strong>.</li>
+<li>The sketch walks you through <strong>6 steps</strong>, one per axis-direction. For
+   each step:<ol>
+<li>Physically orient the board as instructed on screen.</li>
+<li>Hold it still and flat against a surface.</li>
+<li>Type any character into the Serial Monitor input box and hit
+   <strong>Send</strong> — this is what tells the sketch "I'm in position, capture now."</li>
+<li>While waiting, it prints <strong>live raw readings</strong> every ~1s so you can
+   visually confirm you're close to the expected value (e.g. <code>az ≈
+   +16384</code> and <code>ax, ay ≈ 0</code> for the first step) before you send.</li>
+</ol>
+</li>
+<li>
+<p>The 6 orientations, in order:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Orientation</th>
+<th>Expect (primary axis)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Z axis <strong>up</strong> — board flat, normal orientation</td>
+<td><code>az ≈ +16384</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Z axis <strong>down</strong> — flip the board upside down</td>
+<td><code>az ≈ −16384</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>X axis <strong>up</strong> — stand on its right edge</td>
+<td><code>ax ≈ +16384</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>X axis <strong>down</strong> — stand on its left edge</td>
+<td><code>ax ≈ −16384</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Y axis <strong>up</strong> — stand on its front edge</td>
+<td><code>ay ≈ +16384</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Y axis <strong>down</strong> — stand on its back edge</td>
+<td><code>ay ≈ −16384</code></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>After each <em>pair</em> completes (steps 2, 4, and 6), the sketch prints the
+   offset computed for that axis so far, so you can sanity-check progress
+   as you go instead of waiting until the very end.</p>
+</li>
+<li>After step 6, it computes the final offset + scale for all three axes,
+   prints the results, and saves them to EEPROM (address <code>32</code>) so a real
+   flight sketch can just read them back with <code>EEPROM.get()</code>.</li>
+<li>It then drops into <strong>live-verification mode</strong> (<code>loop()</code>): it continuously
+   applies the correction and prints <code>Corrected accel (g): ax, ay, az</code>.
+   Set the board flat and confirm you get roughly <code>0, 0, 1.0</code>.</li>
+</ol>
+<h2 id="results">Results</h2>
+<table>
+<thead>
+<tr>
+<th>Axis</th>
+<th>Offset (LSB)</th>
+<th>Scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X</td>
+<td>561.50</td>
+<td>-0.99735</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>-7187.50</td>
+<td>0.99408</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>-2687.00</td>
+<td>0.98515</td>
+</tr>
+</tbody>
+</table>
+<p>All three scale factors are close to <code>±1.0</code>, which is expected — it means
+the sensor's real sensitivity is within about 1–1.5% of the ±2 g datasheet
+spec, so only a small correction is being applied.</p>
+<div class="admonition warning">
+<p class="admonition-title">Negative X scale — check axis orientation</p>
+<p><code>ax_scale</code> came out <strong>negative</strong> (<code>-0.99735</code>), while Y and Z are
+positive. Scale is only negative when the "X up" reading ended up
+<em>lower</em> than the "X down" reading — i.e. the physical orientation used
+for steps 3 and 4 was effectively reversed relative to what the sketch
+expected (or the board's silkscreen +X direction doesn't match the
+edge you stood it on). This isn't necessarily wrong — the math still
+self-corrects, since the formula divides by whatever sign the swing
+actually came out as — but it's worth confirming in the live-verification
+step that a flat, resting board reads <code>ax ≈ 0</code>, and that gently tilting
+it in the +X direction makes the corrected <code>ax</code> value increase
+(positive), not decrease. If it moves the wrong way, redo steps 3–4
+making sure "X up" and "X down" match the axis arrow printed on your
+specific breakout board.</p>
+</div>
+<p>Also note the Y offset (<code>-7187.50</code> LSB, ≈ <code>-0.44 g</code>) is notably larger
+than X (<code>561.50</code> LSB, ≈ <code>0.03 g</code>) or Z (<code>-2687.00</code> LSB, ≈ <code>-0.16 g</code>). Offsets
+this size aren't unusual for low-cost MPU6050 breakouts, but if it seems
+too large, it's worth re-running the Y-up/Y-down steps (5–6) to confirm
+the board was actually level and steady during capture.</p>
+<h2 id="full-source-code">Full Source Code</h2>
+<details class="example">
+<summary>Show <code>mpu6050_accel_calibration.ino</code> (click to expand)</summary>
+<div class="highlight"><pre><span></span><code><span class="cm">/*</span>
+<span class="cm">  MPU6050 - Accelerometer 6-Position Calibration</span>
+<span class="cm">  Board: Arduino Uno | Library: I2Cdevlib</span>
+
+<span class="cm">  Purpose:</span>
+<span class="cm">    Computes accelerometer bias AND scale-factor correction for X/Y/Z</span>
+<span class="cm">    by capturing readings with each axis pointing straight up and</span>
+<span class="cm">    straight down against gravity. This corrects both offset error</span>
+<span class="cm">    and manufacturing scale error (unlike a simple 1-position calibration).</span>
+
+<span class="cm">  You will be prompted to orient the board 6 times and press Enter</span>
+<span class="cm">  (send any character over Serial) once it is still in that position.</span>
+
+<span class="cm">  IMPORTANT: Set DLPF and full-scale range here to MATCH your main sketch.</span>
+<span class="cm">*/</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;I2Cdev.h&quot;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;MPU6050.h&quot;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;Wire.h&quot;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;EEPROM.h&gt;</span>
+
+<span class="n">MPU6050</span><span class="w"> </span><span class="n">mpu</span><span class="p">;</span>
+
+<span class="c1">// ---- Config: must match your main sketch ----</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">ACCEL_RANGE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MPU6050_ACCEL_FS_2</span><span class="p">;</span><span class="w">  </span><span class="c1">// ±2g -&gt; 16384 LSB/g</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">DLPF_MODE</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">MPU6050_DLPF_BW_42</span><span class="p">;</span>
+
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">SAMPLES_PER_POSITION</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">500</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">int16_t</span><span class="w"> </span><span class="n">ONE_G</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16384</span><span class="p">;</span><span class="w"> </span><span class="c1">// LSB per g at ±2g range</span>
+
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">EEPROM_ADDR_ACCEL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">32</span><span class="p">;</span><span class="w"> </span><span class="c1">// separate address from gyro sketch (offset 0-15 used there)</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">AccelCal</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">ax_offset</span><span class="p">,</span><span class="w"> </span><span class="n">ay_offset</span><span class="p">,</span><span class="w"> </span><span class="n">az_offset</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">ax_scale</span><span class="p">,</span><span class="w"> </span><span class="n">ay_scale</span><span class="p">,</span><span class="w"> </span><span class="n">az_scale</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">magic</span><span class="p">;</span>
+<span class="p">};</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">MAGIC_VALUE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xBEEF</span><span class="p">;</span>
+
+<span class="c1">// Tracks offsets/scale as they become known, one axis at a time,</span>
+<span class="c1">// so we can print the full picture (computed so far) after every face.</span>
+<span class="n">AccelCal</span><span class="w"> </span><span class="n">runningCal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">};</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">ax_ready</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="n">ay_ready</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">,</span><span class="w"> </span><span class="n">az_ready</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+
+<span class="c1">// Storage for the 6 raw captures</span>
+<span class="kt">long</span><span class="w"> </span><span class="n">capture_ax</span><span class="p">[</span><span class="mi">6</span><span class="p">],</span><span class="w"> </span><span class="n">capture_ay</span><span class="p">[</span><span class="mi">6</span><span class="p">],</span><span class="w"> </span><span class="n">capture_az</span><span class="p">[</span><span class="mi">6</span><span class="p">];</span>
+
+<span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">positionNames</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="s">&quot;Z axis UP    (board flat, normal orientation)&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="s">&quot;Z axis DOWN  (flip board upside down)&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="s">&quot;X axis UP    (stand board on its right edge, X pointing up)&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="s">&quot;X axis DOWN  (stand board on its left edge, X pointing down)&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="s">&quot;Y axis UP    (stand board on its front edge, Y pointing up)&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="s">&quot;Y axis DOWN  (stand board on its back edge, Y pointing down)&quot;</span>
+<span class="p">};</span>
+
+<span class="c1">// What the PRIMARY axis should read at each position (the other two should read ~0)</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w">  </span><span class="n">expectedAxisLetter</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="sc">&#39;Z&#39;</span><span class="p">,</span><span class="w"> </span><span class="sc">&#39;Z&#39;</span><span class="p">,</span><span class="w"> </span><span class="sc">&#39;X&#39;</span><span class="p">,</span><span class="w"> </span><span class="sc">&#39;X&#39;</span><span class="p">,</span><span class="w"> </span><span class="sc">&#39;Y&#39;</span><span class="p">,</span><span class="w"> </span><span class="sc">&#39;Y&#39;</span><span class="p">};</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w">   </span><span class="n">expectedAxisSign</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="mi">1</span><span class="p">,</span><span class="w">  </span><span class="mi">-1</span><span class="p">,</span><span class="w">   </span><span class="mi">1</span><span class="p">,</span><span class="w">  </span><span class="mi">-1</span><span class="p">,</span><span class="w">   </span><span class="mi">1</span><span class="p">,</span><span class="w">  </span><span class="mi">-1</span><span class="p">};</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">begin</span><span class="p">(</span><span class="mi">115200</span><span class="p">);</span>
+<span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">Serial</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">Wire</span><span class="p">.</span><span class="n">begin</span><span class="p">();</span>
+<span class="w">  </span><span class="n">Wire</span><span class="p">.</span><span class="n">setClock</span><span class="p">(</span><span class="mi">400000</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;Initializing MPU6050...&quot;</span><span class="p">));</span>
+<span class="w">  </span><span class="n">mpu</span><span class="p">.</span><span class="n">initialize</span><span class="p">();</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">mpu</span><span class="p">.</span><span class="n">testConnection</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;MPU6050 connection FAILED - check wiring/AD0&quot;</span><span class="p">));</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;Connected.&quot;</span><span class="p">));</span>
+
+<span class="w">  </span><span class="n">mpu</span><span class="p">.</span><span class="n">setFullScaleAccelRange</span><span class="p">(</span><span class="n">ACCEL_RANGE</span><span class="p">);</span>
+<span class="w">  </span><span class="n">mpu</span><span class="p">.</span><span class="n">setDLPFMode</span><span class="p">(</span><span class="n">DLPF_MODE</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;</span><span class="se">\n</span><span class="s">=== ACCELEROMETER 6-POSITION CALIBRATION ===&quot;</span><span class="p">));</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;For each step: orient the board as described, hold it&quot;</span><span class="p">));</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;still against a flat surface, then send any character&quot;</span><span class="p">));</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;(type a letter in Serial Monitor and hit Send/Enter).&quot;</span><span class="p">));</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">();</span>
+
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">pos</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span><span class="w"> </span><span class="n">pos</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;Step &quot;</span><span class="p">));</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">pos</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;/6: &quot;</span><span class="p">));</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">positionNames</span><span class="p">[</span><span class="n">pos</span><span class="p">]);</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;Send any character when ready and holding still...&quot;</span><span class="p">));</span>
+
+<span class="w">    </span><span class="n">waitForSerialInput</span><span class="p">(</span><span class="n">pos</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;Capturing...&quot;</span><span class="p">));</span>
+<span class="w">    </span><span class="n">captureAverage</span><span class="p">(</span><span class="n">pos</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">printAxisOffsetIfReady</span><span class="p">(</span><span class="n">pos</span><span class="p">);</span><span class="w"> </span><span class="c1">// only prints an OFFSET once its up/down pair is complete</span>
+
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">();</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="n">AccelCal</span><span class="w"> </span><span class="n">cal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">computeCalibration</span><span class="p">();</span>
+<span class="w">  </span><span class="n">printAndSave</span><span class="p">(</span><span class="n">cal</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c1">// Live verification: prints corrected accel values so you can</span>
+<span class="w">  </span><span class="c1">// confirm X/Y read ~0g and Z reads ~1g when flat.</span>
+<span class="w">  </span><span class="kt">int16_t</span><span class="w"> </span><span class="n">ax</span><span class="p">,</span><span class="w"> </span><span class="n">ay</span><span class="p">,</span><span class="w"> </span><span class="n">az</span><span class="p">;</span>
+<span class="w">  </span><span class="n">mpu</span><span class="p">.</span><span class="n">getAcceleration</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ax</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ay</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">az</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">AccelCal</span><span class="w"> </span><span class="n">cal</span><span class="p">;</span>
+<span class="w">  </span><span class="n">EEPROM</span><span class="p">.</span><span class="n">get</span><span class="p">(</span><span class="n">EEPROM_ADDR_ACCEL</span><span class="p">,</span><span class="w"> </span><span class="n">cal</span><span class="p">);</span>
+
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">ax_g</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">ax</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">cal</span><span class="p">.</span><span class="n">ax_offset</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">cal</span><span class="p">.</span><span class="n">ax_scale</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">ay_g</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">ay</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">cal</span><span class="p">.</span><span class="n">ay_offset</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">cal</span><span class="p">.</span><span class="n">ay_scale</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">float</span><span class="w"> </span><span class="n">az_g</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">az</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">cal</span><span class="p">.</span><span class="n">az_offset</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">cal</span><span class="p">.</span><span class="n">az_scale</span><span class="p">;</span>
+
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;Corrected accel (g): &quot;</span><span class="p">));</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">ax_g</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span><span class="w"> </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;, &quot;</span><span class="p">));</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">ay_g</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span><span class="w"> </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;, &quot;</span><span class="p">));</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">az_g</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">delay</span><span class="p">(</span><span class="mi">200</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">waitForSerialInput</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">posIndex</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">Serial</span><span class="p">.</span><span class="n">available</span><span class="p">())</span><span class="w"> </span><span class="n">Serial</span><span class="p">.</span><span class="n">read</span><span class="p">();</span><span class="w"> </span><span class="c1">// clear buffer</span>
+
+<span class="w">  </span><span class="c1">// Build the expected-value message once, specific to this position</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">expectedVal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">expectedAxisSign</span><span class="p">[</span><span class="n">posIndex</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ONE_G</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="n">axisLetter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">expectedAxisLetter</span><span class="p">[</span><span class="n">posIndex</span><span class="p">];</span>
+
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;  Expected: a&quot;</span><span class="p">));</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">((</span><span class="kt">char</span><span class="p">)</span><span class="n">tolower</span><span class="p">(</span><span class="n">axisLetter</span><span class="p">));</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot; ~ &quot;</span><span class="p">));</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">expectedVal</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;   (other two axes ~ 0)&quot;</span><span class="p">));</span>
+
+<span class="w">  </span><span class="kt">int16_t</span><span class="w"> </span><span class="n">ax</span><span class="p">,</span><span class="w"> </span><span class="n">ay</span><span class="p">,</span><span class="w"> </span><span class="n">az</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">lastPrint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">PRINT_INTERVAL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">400</span><span class="p">;</span><span class="w"> </span><span class="c1">// ms - keeps output readable, not spammy</span>
+
+<span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">Serial</span><span class="p">.</span><span class="n">available</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">millis</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">lastPrint</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">PRINT_INTERVAL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">mpu</span><span class="p">.</span><span class="n">getAcceleration</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ax</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ay</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">az</span><span class="p">);</span>
+<span class="w">      </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;  live raw -&gt; ax=&quot;</span><span class="p">));</span>
+<span class="w">      </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">ax</span><span class="p">);</span>
+<span class="w">      </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot; ay=&quot;</span><span class="p">));</span>
+<span class="w">      </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">ay</span><span class="p">);</span>
+<span class="w">      </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot; az=&quot;</span><span class="p">));</span>
+<span class="w">      </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">az</span><span class="p">);</span>
+<span class="w">      </span><span class="n">delay</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span>
+<span class="w">      </span><span class="n">lastPrint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">millis</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">Serial</span><span class="p">.</span><span class="n">available</span><span class="p">())</span><span class="w"> </span><span class="n">Serial</span><span class="p">.</span><span class="n">read</span><span class="p">();</span><span class="w"> </span><span class="c1">// clear whatever was sent</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">captureAverage</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">posIndex</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">long</span><span class="w"> </span><span class="n">sum_ax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">sum_ay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">sum_az</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">int16_t</span><span class="w"> </span><span class="n">ax</span><span class="p">,</span><span class="w"> </span><span class="n">ay</span><span class="p">,</span><span class="w"> </span><span class="n">az</span><span class="p">;</span>
+
+<span class="w">  </span><span class="c1">// discard a few samples first to let any hand-motion settle</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">50</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">mpu</span><span class="p">.</span><span class="n">getAcceleration</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ax</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ay</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">az</span><span class="p">);</span>
+<span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">SAMPLES_PER_POSITION</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">mpu</span><span class="p">.</span><span class="n">getAcceleration</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ax</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ay</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">az</span><span class="p">);</span>
+<span class="w">    </span><span class="n">sum_ax</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">ax</span><span class="p">;</span>
+<span class="w">    </span><span class="n">sum_ay</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">ay</span><span class="p">;</span>
+<span class="w">    </span><span class="n">sum_az</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">az</span><span class="p">;</span>
+<span class="w">    </span><span class="n">delay</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="n">capture_ax</span><span class="p">[</span><span class="n">posIndex</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sum_ax</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">SAMPLES_PER_POSITION</span><span class="p">;</span>
+<span class="w">  </span><span class="n">capture_ay</span><span class="p">[</span><span class="n">posIndex</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sum_ay</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">SAMPLES_PER_POSITION</span><span class="p">;</span>
+<span class="w">  </span><span class="n">capture_az</span><span class="p">[</span><span class="n">posIndex</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sum_az</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">SAMPLES_PER_POSITION</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// Called after each capture. Updates whichever axis just became ready</span>
+<span class="c1">// (its up/down pair is complete), then prints the status of ALL 3</span>
+<span class="c1">// axes so far - computed value if known, &quot;pending&quot; if not yet.</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">printAxisOffsetIfReady</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">posIndex</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">posIndex</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// Z pair complete (0=Zup, 1=Zdown)</span>
+<span class="w">    </span><span class="kt">long</span><span class="w"> </span><span class="n">up</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">capture_az</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">down</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">capture_az</span><span class="p">[</span><span class="mi">1</span><span class="p">];</span>
+<span class="w">    </span><span class="n">runningCal</span><span class="p">.</span><span class="n">az_offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">up</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">down</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">2.0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">runningCal</span><span class="p">.</span><span class="n">az_scale</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mf">2.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ONE_G</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="kt">float</span><span class="p">)(</span><span class="n">up</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">down</span><span class="p">);</span>
+<span class="w">    </span><span class="n">az_ready</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">posIndex</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// X pair complete (2=Xup, 3=Xdown)</span>
+<span class="w">    </span><span class="kt">long</span><span class="w"> </span><span class="n">up</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">capture_ax</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="n">down</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">capture_ax</span><span class="p">[</span><span class="mi">3</span><span class="p">];</span>
+<span class="w">    </span><span class="n">runningCal</span><span class="p">.</span><span class="n">ax_offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">up</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">down</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">2.0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">runningCal</span><span class="p">.</span><span class="n">ax_scale</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mf">2.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ONE_G</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="kt">float</span><span class="p">)(</span><span class="n">up</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">down</span><span class="p">);</span>
+<span class="w">    </span><span class="n">ax_ready</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">posIndex</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// Y pair complete (4=Yup, 5=Ydown)</span>
+<span class="w">    </span><span class="kt">long</span><span class="w"> </span><span class="n">up</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">capture_ay</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span><span class="w"> </span><span class="n">down</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">capture_ay</span><span class="p">[</span><span class="mi">5</span><span class="p">];</span>
+<span class="w">    </span><span class="n">runningCal</span><span class="p">.</span><span class="n">ay_offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">up</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">down</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">2.0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">runningCal</span><span class="p">.</span><span class="n">ay_scale</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mf">2.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ONE_G</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="kt">float</span><span class="p">)(</span><span class="n">up</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">down</span><span class="p">);</span>
+<span class="w">    </span><span class="n">ay_ready</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;  --- offsets computed so far ---&quot;</span><span class="p">));</span>
+
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;  ax_offset: &quot;</span><span class="p">));</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ax_ready</span><span class="p">)</span><span class="w"> </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">runningCal</span><span class="p">.</span><span class="n">ax_offset</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="w">  </span><span class="k">else</span><span class="w"> </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;pending (need X-up and X-down)&quot;</span><span class="p">));</span>
+
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;  ay_offset: &quot;</span><span class="p">));</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ay_ready</span><span class="p">)</span><span class="w"> </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">runningCal</span><span class="p">.</span><span class="n">ay_offset</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="w">  </span><span class="k">else</span><span class="w"> </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;pending (need Y-up and Y-down)&quot;</span><span class="p">));</span>
+
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;  az_offset: &quot;</span><span class="p">));</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">az_ready</span><span class="p">)</span><span class="w"> </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">runningCal</span><span class="p">.</span><span class="n">az_offset</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="w">  </span><span class="k">else</span><span class="w"> </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;pending (need Z-up and Z-down)&quot;</span><span class="p">));</span>
+<span class="p">}</span>
+
+<span class="n">AccelCal</span><span class="w"> </span><span class="nf">computeCalibration</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c1">// Index reference:</span>
+<span class="w">  </span><span class="c1">// 0 = Z up, 1 = Z down, 2 = X up, 3 = X down, 4 = Y up, 5 = Y down</span>
+
+<span class="w">  </span><span class="c1">// X axis: use readings from positions where X was pointing up/down</span>
+<span class="w">  </span><span class="kt">long</span><span class="w"> </span><span class="n">ax_up</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">capture_ax</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span>
+<span class="w">  </span><span class="kt">long</span><span class="w"> </span><span class="n">ax_down</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">capture_ax</span><span class="p">[</span><span class="mi">3</span><span class="p">];</span>
+
+<span class="w">  </span><span class="c1">// Y axis: use readings from positions where Y was pointing up/down</span>
+<span class="w">  </span><span class="kt">long</span><span class="w"> </span><span class="n">ay_up</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">capture_ay</span><span class="p">[</span><span class="mi">4</span><span class="p">];</span>
+<span class="w">  </span><span class="kt">long</span><span class="w"> </span><span class="n">ay_down</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">capture_ay</span><span class="p">[</span><span class="mi">5</span><span class="p">];</span>
+
+<span class="w">  </span><span class="c1">// Z axis: use readings from positions where Z was pointing up/down</span>
+<span class="w">  </span><span class="kt">long</span><span class="w"> </span><span class="n">az_up</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">capture_az</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span>
+<span class="w">  </span><span class="kt">long</span><span class="w"> </span><span class="n">az_down</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">capture_az</span><span class="p">[</span><span class="mi">1</span><span class="p">];</span>
+
+<span class="w">  </span><span class="n">AccelCal</span><span class="w"> </span><span class="n">cal</span><span class="p">;</span>
+
+<span class="w">  </span><span class="c1">// Bias = midpoint between the +1g and -1g readings</span>
+<span class="w">  </span><span class="n">cal</span><span class="p">.</span><span class="n">ax_offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">ax_up</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ax_down</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">2.0</span><span class="p">;</span>
+<span class="w">  </span><span class="n">cal</span><span class="p">.</span><span class="n">ay_offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">ay_up</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ay_down</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">2.0</span><span class="p">;</span>
+<span class="w">  </span><span class="n">cal</span><span class="p">.</span><span class="n">az_offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">az_up</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">az_down</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">2.0</span><span class="p">;</span>
+
+<span class="w">  </span><span class="c1">// Scale correction = ideal range (2g) / actual measured range</span>
+<span class="w">  </span><span class="c1">// If sensor reads exactly +16384/-16384, scale = 1.0 (no correction needed)</span>
+<span class="w">  </span><span class="n">cal</span><span class="p">.</span><span class="n">ax_scale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mf">2.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ONE_G</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="kt">float</span><span class="p">)(</span><span class="n">ax_up</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">ax_down</span><span class="p">);</span>
+<span class="w">  </span><span class="n">cal</span><span class="p">.</span><span class="n">ay_scale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mf">2.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ONE_G</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="kt">float</span><span class="p">)(</span><span class="n">ay_up</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">ay_down</span><span class="p">);</span>
+<span class="w">  </span><span class="n">cal</span><span class="p">.</span><span class="n">az_scale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mf">2.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ONE_G</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="kt">float</span><span class="p">)(</span><span class="n">az_up</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">az_down</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">cal</span><span class="p">.</span><span class="n">magic</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MAGIC_VALUE</span><span class="p">;</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">cal</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">printAndSave</span><span class="p">(</span><span class="n">AccelCal</span><span class="w"> </span><span class="n">cal</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;=== CALIBRATION RESULTS ===&quot;</span><span class="p">));</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;ax_offset: &quot;</span><span class="p">));</span><span class="w"> </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">cal</span><span class="p">.</span><span class="n">ax_offset</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;ay_offset: &quot;</span><span class="p">));</span><span class="w"> </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">cal</span><span class="p">.</span><span class="n">ay_offset</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;az_offset: &quot;</span><span class="p">));</span><span class="w"> </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">cal</span><span class="p">.</span><span class="n">az_offset</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;ax_scale:  &quot;</span><span class="p">));</span><span class="w"> </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">cal</span><span class="p">.</span><span class="n">ax_scale</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;ay_scale:  &quot;</span><span class="p">));</span><span class="w"> </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">cal</span><span class="p">.</span><span class="n">ay_scale</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">print</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;az_scale:  &quot;</span><span class="p">));</span><span class="w"> </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">cal</span><span class="p">.</span><span class="n">az_scale</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">EEPROM</span><span class="p">.</span><span class="n">put</span><span class="p">(</span><span class="n">EEPROM_ADDR_ACCEL</span><span class="p">,</span><span class="w"> </span><span class="n">cal</span><span class="p">);</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;Saved to EEPROM.&quot;</span><span class="p">));</span>
+
+<span class="w">  </span><span class="n">AccelCal</span><span class="w"> </span><span class="n">check</span><span class="p">;</span>
+<span class="w">  </span><span class="n">EEPROM</span><span class="p">.</span><span class="n">get</span><span class="p">(</span><span class="n">EEPROM_ADDR_ACCEL</span><span class="p">,</span><span class="w"> </span><span class="n">check</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">check</span><span class="p">.</span><span class="n">magic</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">MAGIC_VALUE</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;EEPROM verified OK.&quot;</span><span class="p">));</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;EEPROM verification FAILED - try again.&quot;</span><span class="p">));</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;</span><span class="se">\n</span><span class="s">Entering live-verification mode (see loop output below).&quot;</span><span class="p">));</span>
+<span class="w">  </span><span class="n">Serial</span><span class="p">.</span><span class="n">println</span><span class="p">(</span><span class="n">F</span><span class="p">(</span><span class="s">&quot;Place board flat: expect ~0, ~0, ~1.0 g&quot;</span><span class="p">));</span>
+<span class="p">}</span>
+</code></pre></div>
+</details>
+<h2 id="downloads">Downloads</h2>
+<p><a href="../../assets/code/mpu6050_accel_calibration.ino" download="mpu6050_accel_calibration.ino"> <code>mpu6050_accel_calibration.ino</code></a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": [], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
