@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Angle Meter — Arduino Serial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red: #d81f2a;
+    --red-dim: #7a1015;
+    --body-black: #17181a;
+    --dial-black: #050506;
+    --lcd: #f1f5f7;
+    --lcd-dim: rgba(255,255,255,0.14);
+    --lcd-bright: rgba(255,255,255,0.9);
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    min-height:100vh;
+    background:radial-gradient(ellipse at 50% 0%, #232426, #0c0d0e 70%);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:22px;
+    padding:36px 16px 60px;
+    font-family:'Inter',sans-serif;
+    color:#cfd3d6;
+  }
+
+  /* ---------- top control bar ---------- */
+  .controls{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background:#1b1c1e;
+    border:1px solid #2c2d30;
+    border-radius:14px;
+    padding:12px 18px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .controls select, .controls button{
+    font-family:inherit;
+    font-size:13px;
+    font-weight:600;
+    border-radius:8px;
+    border:1px solid #3a3b3e;
+    background:#26272a;
+    color:#e6e8ea;
+    padding:8px 12px;
+    cursor:pointer;
+  }
+  .controls button.primary{
+    background:var(--red);
+    border-color:var(--red);
+    color:#fff;
+  }
+  .controls button.primary.connected{
+    background:#2b2c2e;
+    border-color:#3a3b3e;
+    color:#e6e8ea;
+  }
+  .status-dot{
+    width:10px;height:10px;border-radius:50%;
+    background:#5a5c5f;
+    box-shadow:0 0 0 3px rgba(255,255,255,0.04);
+    transition:background .2s;
+  }
+  .status-dot.live{ background:#39d353; box-shadow:0 0 8px #39d353; }
+  .status-text{ font-size:12.5px; color:#9a9da1; min-width:150px; }
+
+  /* ---------- device body ---------- */
+  .device{
+    position:relative;
+    width:380px;
+    max-width:92vw;
+    aspect-ratio:1/1.02;
+    background:linear-gradient(155deg,#222327,#101113);
+    border-radius:34px;
+    padding:16px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.7), inset 0 0 0 1px #050506;
+  }
+  .device::before{ /* side vent lines */
+    content:"";
+    position:absolute; left:2px; top:70px; bottom:70px; width:6px;
+    background:repeating-linear-gradient(to bottom, #000 0 3px, transparent 3px 8px);
+    opacity:.5;
+  }
+  .frame{
+    position:relative;
+    width:100%; height:100%;
+    border-radius:24px;
+    background:var(--red);
+    padding:10px;
+  }
+  .frame::after{
+    content:"";
+    position:absolute; inset:0;
+    border-radius:24px;
+    background:radial-gradient(circle at 30% 20%, rgba(255,255,255,0.08), transparent 60%);
+    pointer-events:none;
+  }
+  .inner{
+    position:relative;
+    width:100%; height:100%;
+    border-radius:16px;
+    background:var(--body-black);
+    display:flex; flex-direction:column; align-items:center;
+    padding:14px 10px 10px;
+  }
+
+  .brand{
+    background:var(--red);
+    color:#fff;
+    font-weight:900;
+    font-style:italic;
+    font-size:13px;
+    letter-spacing:1px;
+    padding:3px 14px;
+    border-radius:4px;
+    margin-bottom:6px;
+    box-shadow:0 2px 6px rgba(0,0,0,.4);
+  }
+
+  .corner-label{
+    position:absolute;
+    top:34px;
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:1px;
+    color:#8a8d90;
+    background:none;
+    border:none;
+    cursor:pointer;
+    font-family:inherit;
+  }
+  .corner-label.left{ left:14px; transform:rotate(-32deg); transform-origin:left top; }
+  .corner-label.right{ right:12px; transform:rotate(32deg); transform-origin:right top; }
+  .corner-label.active{ color:var(--red); text-shadow:0 0 6px rgba(216,31,42,.6); }
+
+  /* ---------- dial ---------- */
+  .dial-wrap{
+    position:relative;
+    width:100%;
+    flex:1;
+    display:flex; align-items:center; justify-content:center;
+  }
+  svg.dial{ width:100%; height:100%; overflow:visible; }
+
+  .readout{
+    position:absolute;
+    top:57%; left:50%;
+    transform:translate(-50%,-50%);
+    display:flex; align-items:flex-start; gap:2px;
+  }
+  .readout .num{
+    font-family:'Orbitron', sans-serif;
+    font-weight:900;
+    font-size:52px;
+    color:var(--lcd);
+    text-shadow:0 0 10px rgba(255,255,255,.35), 0 0 2px rgba(255,255,255,.5);
+    letter-spacing:1px;
+  }
+  #levelBubble{ transition: cx 0.22s ease-out; }
+  #ticks line{ transition: stroke 0.22s ease-out; }
+  .readout .deg{
+    font-family:'Orbitron', sans-serif;
+    font-weight:700;
+    font-size:16px;
+    color:var(--lcd);
+    margin-top:4px;
+    text-shadow:0 0 8px rgba(255,255,255,.3);
+  }
+  .readout.frozen .num, .readout.frozen .deg{ color:#7fd1ff; text-shadow:0 0 10px rgba(127,209,255,.5); }
+
+  .level-label{
+    position:absolute;
+    top:18%; left:50%; transform:translateX(-50%);
+    font-size:10px; letter-spacing:2px; color:#5c5f62; font-weight:600;
+  }
+
+  /* ---------- bottom buttons ---------- */
+  .bottom-row{
+    width:100%;
+    display:flex; justify-content:space-between; align-items:flex-end;
+    padding:0 6px 4px;
+  }
+  .btn-col{ display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .icon-btn{
+    width:34px; height:34px; border-radius:50%;
+    background:#0d0d0e;
+    border:1.5px solid #303133;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    color:#8a8d90;
+    transition: box-shadow .15s, color .15s, border-color .15s;
+  }
+  .icon-btn.on{ color:var(--red); border-color:var(--red); box-shadow:0 0 10px rgba(216,31,42,.5); }
+  .icon-btn svg{ width:16px; height:16px; }
+  .btn-caption{ font-size:9.5px; letter-spacing:1.5px; color:#6c6f72; font-weight:700; }
+
+  .footer-note{
+    font-size:10px; color:#4d4f52; letter-spacing:2px; margin-top:2px;
+  }
+
+  .hint{
+    max-width:380px; font-size:12.5px; line-height:1.5; color:#8b8e92; text-align:center;
+  }
+  .hint code{ background:#1c1d1f; padding:1px 6px; border-radius:4px; color:#cfd3d6; }
+  .warn{ color:#e2b93b; }
+</style>
+</head>
+<body>
+
+  <div class="controls">
+    <span class="status-dot" id="statusDot"></span>
+    <span class="status-text" id="statusText">Disconnected</span>
+    <select id="baudSelect">
+      <option value="9600" selected>9600 baud</option>
+      <option value="19200">19200 baud</option>
+      <option value="38400">38400 baud</option>
+      <option value="57600">57600 baud</option>
+      <option value="115200">115200 baud</option>
+    </select>
+    <button class="primary" id="connectBtn">Connect Arduino</button>
+  </div>
+
+  <div class="device">
+    <div class="frame">
+      <div class="inner">
+        <div class="brand">UNI‑T</div>
+
+        <button class="corner-label left" id="laserBtn" title="decorative">LASER</button>
+        <button class="corner-label right" id="refBtn" title="Set current reading as zero reference">REF/ABS</button>
+
+        <div class="dial-wrap">
+          <span class="level-label">LEVEL</span>
+          <svg class="dial" viewBox="0 0 300 300">
+            <!-- bubble level track -->
+            <line id="levelLine" x1="90" y1="70" x2="210" y2="70" stroke="#33353a" stroke-width="2" stroke-linecap="round"/>
+            <polygon points="150,58 143,72 157,72" fill="#4a4d52" id="levelTri"/>
+            <circle id="levelBubble" cx="150" cy="70" r="6" fill="#e9edf0"/>
+
+            <!-- ticks group populated by JS -->
+            <g id="ticks"></g>
+          </svg>
+
+          <div class="readout" id="readout">
+            <span class="num" id="numDisplay">00.05</span>
+            <span class="deg" id="degDisplay">°</span>
+          </div>
+        </div>
+
+        <div class="bottom-row">
+          <div class="btn-col">
+            <button class="icon-btn" id="holdBtn" title="Freeze reading">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v8"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg>
+            </button>
+            <span class="btn-caption">HOLD</span>
+          </div>
+          <div class="btn-col">
+            <button class="icon-btn" id="unitBtn" title="Toggle degrees / radians">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M19 5a15 15 0 0 1 0 14"/></svg>
+            </button>
+            <span class="btn-caption">UNIT</span>
+          </div>
+        </div>
+        <div class="footer-note">ARDU‑ANGLE</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="hint">
+    Open this file in <strong>Chrome or Edge</strong> (Web Serial isn't supported in Firefox/Safari).
+    Click <strong>Connect Arduino</strong>, pick the board's port, and make sure your sketch is
+    printing one number per line, e.g. <code>Serial.println(angle);</code>.
+    <br><span class="warn">Close the Arduino IDE's Serial Monitor first</span> — only one program can hold the port at a time.
+  </p>
+
+<script>
+// ---------------- Dial geometry ----------------
+const CX = 150, CY = 150, R_OUT = 138, R_IN = 122, R_IN_MINOR = 128;
+const svgTicks = document.getElementById('ticks');
+const TICK_COUNT = 48;          // ticks across the bottom half
+const ARC_START = 90;           // degrees, clockwise from top (90 = 3 o'clock / right)
+const ARC_END   = 270;          // 270 = 9 o'clock / left  -> sweeps through bottom (180)
+const ANGLE_MIN = -90, ANGLE_MAX = 90; // input angle range mapped onto the arc
+
+function polar(cx, cy, r, deg){
+  const rad = (deg - 90) * Math.PI / 180 + Math.PI/2; // 0deg = top, clockwise
+  const trueDeg = deg; // we already treat deg as "clockwise from top"
+  const a = (trueDeg) * Math.PI / 180;
+  return { x: cx + r * Math.sin(a), y: cy - r * Math.cos(a) };
+}
+
+function angleToDial(angleDeg){
+  const clamped = Math.max(ANGLE_MIN, Math.min(ANGLE_MAX, angleDeg));
+  const t = (clamped - ANGLE_MIN) / (ANGLE_MAX - ANGLE_MIN); // 0..1
+  return ARC_START + t * (ARC_END - ARC_START);
+}
+
+const tickEls = [];
+for(let i=0;i<=TICK_COUNT;i++){
+  const d = ARC_START + (i/TICK_COUNT) * (ARC_END - ARC_START);
+  const outer = polar(CX, CY, R_OUT, d);
+  const inner = polar(CX, CY, i % 4 === 0 ? R_IN_MINOR - 6 : R_IN_MINOR, d);
+  const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+  line.setAttribute('x1', outer.x); line.setAttribute('y1', outer.y);
+  line.setAttribute('x2', inner.x); line.setAttribute('y2', inner.y);
+  line.setAttribute('stroke', 'rgba(255,255,255,0.14)');
+  line.setAttribute('stroke-width', i % 4 === 0 ? 3 : 1.6);
+  line.setAttribute('stroke-linecap','round');
+  svgTicks.appendChild(line);
+  tickEls.push({ el: line, dialDeg: d });
+}
+
+function updateTicks(angleDeg){
+  const zeroDial = angleToDial(0);
+  const curDial = angleToDial(angleDeg);
+  const lo = Math.min(zeroDial, curDial), hi = Math.max(zeroDial, curDial);
+  tickEls.forEach(t => {
+    const lit = t.dialDeg >= lo - 0.01 && t.dialDeg <= hi + 0.01;
+    const nearCurrent = Math.abs(t.dialDeg - curDial) < ((ARC_END-ARC_START)/TICK_COUNT)/1.5;
+    if(nearCurrent){
+      t.el.setAttribute('stroke', '#ff4b4b');
+      t.el.setAttribute('stroke-width', 4);
+    } else if(lit){
+      t.el.setAttribute('stroke', 'rgba(255,255,255,0.85)');
+      t.el.setAttribute('stroke-width', t.el.getAttribute('stroke-width') === '3' ? 3 : 1.6);
+    } else {
+      t.el.setAttribute('stroke', 'rgba(255,255,255,0.14)');
+    }
+  });
+}
+
+const levelBubble = document.getElementById('levelBubble');
+const LEVEL_X0 = 90, LEVEL_X1 = 210, LEVEL_CX = 150;
+function updateLevel(angleDeg){
+  const clamped = Math.max(-90, Math.min(90, angleDeg));
+  const x = LEVEL_CX + (clamped/90) * (LEVEL_CX - LEVEL_X0);
+  levelBubble.setAttribute('cx', x);
+}
+
+// ---------------- Display state ----------------
+const numDisplay = document.getElementById('numDisplay');
+const degDisplay = document.getElementById('degDisplay');
+const readout = document.getElementById('readout');
+const refBtn = document.getElementById('refBtn');
+const holdBtn = document.getElementById('holdBtn');
+const unitBtn = document.getElementById('unitBtn');
+const laserBtn = document.getElementById('laserBtn');
+
+let lastRaw = 0;
+let smoothedRaw = 0;
+let holding = false;
+let refMode = false;
+let refValue = 0;
+let unitRad = false;
+
+// --- Speed controls ---
+// SMOOTHING: 0 = no smoothing (snaps instantly), closer to 1 = heavier smoothing (slower, more lag)
+const SMOOTHING = 0;
+// RENDER_INTERVAL_MS: how often the screen actually redraws, regardless of how fast serial data arrives
+const RENDER_INTERVAL_MS = 250;
+
+let renderTimer = null;
+function scheduleRender(){
+  if(renderTimer) return; // already scheduled
+  renderTimer = setTimeout(() => {
+    renderTimer = null;
+    if(!holding) render();
+  }, RENDER_INTERVAL_MS);
+}
+
+function render(){
+  let angle = smoothedRaw;
+  if(refMode) angle = angle - refValue;
+
+  updateTicks(Math.max(-90, Math.min(90, angle)));
+  updateLevel(angle);
+
+  let shown, unitStr;
+  if(unitRad){
+    shown = Math.abs(angle * Math.PI/180);
+    unitStr = 'rad';
+    numDisplay.textContent = shown.toFixed(3);
+  } else {
+    shown = Math.abs(angle);
+    unitStr = '°';
+    numDisplay.textContent = shown.toFixed(2).padStart(5,'0');
+  }
+  degDisplay.textContent = unitStr;
+}
+
+function setAngle(raw){
+  lastRaw = raw;
+  // exponential smoothing: nudge smoothedRaw toward the new value instead of jumping straight to it
+  smoothedRaw = SMOOTHING * smoothedRaw + (1 - SMOOTHING) * raw;
+  scheduleRender();
+}
+
+holdBtn.addEventListener('click', () => {
+  holding = !holding;
+  holdBtn.classList.toggle('on', holding);
+  readout.classList.toggle('frozen', holding);
+  if(!holding) render();
+});
+unitBtn.addEventListener('click', () => {
+  unitRad = !unitRad;
+  unitBtn.classList.toggle('on', unitRad);
+  render();
+});
+refBtn.addEventListener('click', () => {
+  if(!refMode){
+    refValue = lastRaw;
+    refMode = true;
+    refBtn.classList.add('active');
+  } else {
+    refMode = false;
+    refBtn.classList.remove('active');
+  }
+  render();
+});
+laserBtn.addEventListener('click', () => {
+  laserBtn.classList.toggle('active');
+});
+
+render();
+
+// ---------------- Web Serial ----------------
+const connectBtn = document.getElementById('connectBtn');
+const statusDot = document.getElementById('statusDot');
+const statusText = document.getElementById('statusText');
+const baudSelect = document.getElementById('baudSelect');
+
+let port, reader, keepReading = false, readableStreamClosed;
+
+function setConnectedUI(connected, label){
+  statusDot.classList.toggle('live', connected);
+  statusText.textContent = label;
+  connectBtn.textContent = connected ? 'Disconnect' : 'Connect Arduino';
+  connectBtn.classList.toggle('connected', connected);
+  baudSelect.disabled = connected;
+}
+
+async function connect(){
+  if(!('serial' in navigator)){
+    alert('Web Serial API not available. Please use Chrome or Edge, opened as a local file (not this preview).');
+    return;
+  }
+  try{
+    port = await navigator.serial.requestPort();
+    await port.open({ baudRate: parseInt(baudSelect.value, 10) });
+    keepReading = true;
+    setConnectedUI(true, 'Connected — ' + baudSelect.value + ' baud');
+    readLoop();
+  } catch(err){
+    console.error(err);
+    setConnectedUI(false, 'Connection failed: ' + err.message);
+  }
+}
+
+async function disconnect(){
+  keepReading = false;
+  try{ if(reader){ await reader.cancel(); } } catch(e){}
+  try{ if(readableStreamClosed){ await readableStreamClosed.catch(()=>{}); } } catch(e){}
+  try{ if(port){ await port.close(); } } catch(e){}
+  setConnectedUI(false, 'Disconnected');
+}
+
+async function readLoop(){
+  const textDecoder = new TextDecoderStream();
+  readableStreamClosed = port.readable.pipeTo(textDecoder.writable);
+  reader = textDecoder.readable.getReader();
+  let buffer = '';
+
+  try{
+    while(keepReading){
+      const { value, done } = await reader.read();
+      if(done) break;
+      if(value){
+        buffer += value;
+        let idx;
+        while((idx = buffer.indexOf('\n')) >= 0){
+          const line = buffer.slice(0, idx).trim();
+          buffer = buffer.slice(idx + 1);
+          if(line.length === 0) continue;
+          const match = line.match(/-?\d+(\.\d+)?/);
+          if(match){
+            const val = parseFloat(match[0]);
+            if(!Number.isNaN(val)){
+              setAngle(val);
+              statusText.textContent = 'Live — last: ' + val.toFixed(2) + '°';
+            }
+          }
+        }
+      }
+    }
+  } catch(err){
+    console.error('Read error:', err);
+    setConnectedUI(false, 'Connection lost: ' + err.message);
+  } finally {
+    try{ reader.releaseLock(); } catch(e){}
+  }
+}
+
+connectBtn.addEventListener('click', () => {
+  if(connectBtn.textContent.includes('Disconnect')) disconnect();
+  else connect();
+});
+
+navigator.serial?.addEventListener('disconnect', () => {
+  setConnectedUI(false, 'Device unplugged');
+});
+</script>
+</body>
+</html>
